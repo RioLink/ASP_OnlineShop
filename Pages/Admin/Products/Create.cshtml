@@ -1,0 +1,15 @@
+﻿@page
+@model ASP_OnlineShop.Pages.Admin.Products.CreateModel
+<h2>Новий товар</h2>
+<form method="post" class="col-md-6">
+	<div class="mb-2"><label asp-for="Item.Name" class="form-label"></label><input asp-for="Item.Name" class="form-control" /><span asp-validation-for="Item.Name" class="text-danger"></span></div>
+	<div class="mb-2"><label asp-for="Item.Description" class="form-label"></label><textarea asp-for="Item.Description" class="form-control"></textarea></div>
+	<div class="mb-2"><label asp-for="Item.Category" class="form-label"></label><select asp-for="Item.Category" class="form-select"><option>Ноутбуки</option><option>Планшети</option><option>Смартфони</option></select></div>
+	<div class="mb-2"><label asp-for="Item.Price" class="form-label"></label><input asp-for="Item.Price" class="form-control" /></div>
+	<div class="mb-2"><label asp-for="Item.StockQuantity" class="form-label"></label><input asp-for="Item.StockQuantity" class="form-control" /></div>
+	<button class="btn btn-success">Зберегти</button>
+	<a class="btn btn-secondary" asp-page="Index">Назад</a>
+</form>
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

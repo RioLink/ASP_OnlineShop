@@ -1,0 +1,56 @@
+﻿@page
+@model ASP_OnlineShop.Pages.Checkout.IndexModel
+@{
+	ViewData["Title"] = "Оформлення";
+}
+<h2>Оформлення замовлення</h2>
+@if (!Model.Cart.Items.Any())
+{
+	<div class="alert alert-info">Кошик порожній</div>
+}
+else
+{
+	<div class="row g-4">
+		<div class="col-md-6">
+			<form method="post">
+				<div class="mb-2">
+					<label asp-for="Customer.FirstName" class="form-label"></label>
+					<input asp-for="Customer.FirstName" class="form-control" />
+					<span asp-validation-for="Customer.FirstName" class="text-danger"></span>
+				</div>
+				<div class="mb-2">
+					<label asp-for="Customer.LastName" class="form-label"></label>
+					<input asp-for="Customer.LastName" class="form-control" />
+					<span asp-validation-for="Customer.LastName" class="text-danger"></span>
+				</div>
+				<div class="mb-2">
+					<label asp-for="Customer.Email" class="form-label"></label>
+					<input asp-for="Customer.Email" class="form-control" />
+					<span asp-validation-for="Customer.Email" class="text-danger"></span>
+				</div>
+				<button type="submit" class="btn btn-success">Підтвердити замовлення</button>
+			</form>
+		</div>
+		<div class="col-md-6">
+			<div class="card">
+				<div class="card-header">Ваше замовлення</div>
+				<ul class="list-group list-group-flush">
+					@foreach (var i in Model.Cart.Items)
+					{
+						<li class="list-group-item d-flex justify-content-between">
+							<span>@i.Name × @i.Quantity</span>
+							<strong>@i.Total.ToString("0.00") ₴</strong>
+						</li>
+					}
+					<li class="list-group-item d-flex justify-content-between">
+						<span>Разом</span>
+						<strong>@Model.Total.ToString("0.00") ₴</strong>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+}
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

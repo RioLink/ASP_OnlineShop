@@ -1,0 +1,22 @@
+﻿@page
+@model ASP_OnlineShop.Pages.Admin.Products.IndexModel
+<h2>Адмін — Товари</h2>
+<p><a class="btn btn-primary" asp-page="Create">Додати</a></p>
+<table class="table table-striped">
+	<thead><tr><th>Назва</th><th>Категорія</th><th>Ціна</th><th>Залишок</th><th></th></tr></thead>
+	<tbody>
+		@foreach (var p in Model.Items)
+		{
+			<tr>
+				<td>@p.Name</td>
+				<td>@p.Category</td>
+				<td>@p.Price</td>
+				<td>@p.StockQuantity</td>
+				<td class="text-end">
+					<a class="btn btn-sm btn-outline-secondary" asp-page="Edit" asp-route-id="@p.Id">Edit</a>
+					<a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@p.Id">Delete</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

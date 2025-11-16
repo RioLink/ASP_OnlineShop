@@ -1,0 +1,28 @@
+﻿@page
+@model ASP_OnlineShop.Pages.Admin.Orders.IndexModel
+<h2>Адмін — Замовлення</h2>
+<table class="table table-striped">
+	<thead><tr><th>#</th><th>Дата</th><th>Клієнт</th><th>Сума</th><th>Позицій</th></tr></thead>
+	<tbody>
+		@foreach (var o in Model.Items)
+		{
+			<tr>
+				<td>@o.Id</td>
+				<td>@o.OrderDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+				<td>@o.Customer.FirstName @o.Customer.LastName (@o.Customer.Email)</td>
+				<td>@o.TotalAmount.ToString("0.00") ₴</td>
+				<td>@o.Items.Count</td>
+			</tr>
+			<tr>
+				<td colspan="5">
+					<ul class="mb-0">
+						@foreach (var i in o.Items)
+						{
+							<li>@i.Product.Name × @i.Quantity — @i.Price.ToString("0.00") ₴</li>
+						}
+					</ul>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

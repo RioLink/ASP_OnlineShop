@@ -1,0 +1,54 @@
+﻿@page
+@model ASP_OnlineShop.Pages.Products.IndexModel
+@{
+	ViewData["Title"] = "Товари";
+}
+<h2 class="mb-3">Товари</h2>
+<form method="get" class="row g-2 mb-3">
+	<div class="col-auto">
+		<select class="form-select" name="Category">
+			<option value="">Усі категорії</option>
+			<option value="Ноутбуки" selected="@(Model.Category == "Ноутбуки")">Ноутбуки</option>
+			<option value="Планшети" selected="@(Model.Category == "Планшети")">Планшети</option>
+			<option value="Смартфони" selected="@(Model.Category == "Смартфони")">Смартфони</option>
+		</select>
+	</div>
+	<div class="col-auto">
+		<select class="form-select" name="Sort">
+			<option value="">Сортування</option>
+			<option value="price_asc" selected="@(Model.Sort == "price_asc")">За ціною ↑</option>
+			<option value="price_desc" selected="@(Model.Sort == "price_desc")">За ціною ↓</option>
+		</select>
+	</div>
+	<div class="col-auto">
+		<button type="submit" class="btn btn-primary">Застосувати</button>
+	</div>
+</form>
+
+
+@if (TempData["Msg"] != null)
+{
+	<div class="alert alert-success">@TempData["Msg"]</div>
+}
+
+
+<div class="row row-cols-1 row-cols-md-3 g-3">
+	@foreach (var p in Model.Items)
+	{
+		<div class="col">
+			<div class="card h-100">
+				<div class="card-body">
+					<h5 class="card-title">@p.Name</h5>
+					<p class="card-text text-muted">@p.Description</p>
+					<p><span class="badge bg-secondary">@p.Category</span></p>
+					<div class="d-flex justify-content-between align-items-center">
+						<strong>@p.Price.ToString("0.00") ₴</strong>
+						<form method="post">
+							<button class="btn btn-sm btn-success" asp-page-handler="AddToCart" asp-route-id="@p.Id">В кошик</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	}
+</div>
